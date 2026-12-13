@@ -211,6 +211,25 @@ document.addEventListener("DOMContentLoaded", () => {
       .reduce((acc, p) => acc + (state.plantas[p.id] || 0), 0);
   }
 
+  function getAccessoryGroupUsedCount(grupoId) {
+    return TXIKI_CONFIG.complementos
+      .filter((c) => c.grupoId === grupoId)
+      .reduce((acc, c) => acc + (state.complementos[c.id] || 0), 0);
+  }
+
+  function getAccessoryMaxInfo(comp) {
+    const grupo = (TXIKI_CONFIG.gruposComplementos || []).find((g) => g.id === comp.grupoId);
+    const groupMax = grupo ? (grupo.maximoPorRecipiente[state.recipienteId] ?? 0) : (comp.maximo ?? 0);
+    const indivMax = comp.maximoIndividualPorRecipiente
+      ? (comp.maximoIndividualPorRecipiente[state.recipienteId] ?? groupMax)
+      : groupMax;
+    return {
+      groupMax,
+      indivMax,
+      effectiveMax: Math.min(groupMax, indivMax)
+    };
+  }
+
   function enforceCompatibilityOnContainerChange() {
     const adjustments = [];
     const rec = getCurrentContainer();
@@ -236,7 +255,39 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // 2) Compatibilidad de estilo (solo Txikimatraz, Txikibotella y Txikimax)
+    // 2) Compatibilidad de complementos (tope individual + cupo compartido)
+    TXIKI_CONFIG.complementos.forEach((comp) => {
+      const { indivMax } = getAccessoryMaxInfo(comp);
+      const current = state.complementos[comp.id] || 0;
+      if (current > indivMax) {
+        const remove = current - indivMax;
+        state.complementos[comp.id] = indivMax;
+        if (state.complementos[comp.id] === 0) delete state.complementos[comp.id];
+        adjustments.push(`${comp.nombre} (-${remove})`);
+      }
+    });
+
+    (TXIKI_CONFIG.gruposComplementos || []).forEach((grupo) => {
+      const groupMax = grupo.maximoPorRecipiente[state.recipienteId] ?? 0;
+      const groupComps = TXIKI_CONFIG.complementos.filter((c) => c.grupoId === grupo.id);
+      let used = getAccessoryGroupUsedCount(grupo.id);
+
+      if (used > groupMax) {
+        for (let i = groupComps.length - 1; i >= 0 && used > groupMax; i--) {
+          const c = groupComps[i];
+          const current = state.complementos[c.id] || 0;
+          if (current > 0) {
+            const remove = Math.min(current, used - groupMax);
+            state.complementos[c.id] = current - remove;
+            if (state.complementos[c.id] === 0) delete state.complementos[c.id];
+            used -= remove;
+            adjustments.push(`${c.nombre} (-${remove})`);
+          }
+        }
+      }
+    });
+
+    // 3) Compatibilidad de estilo (solo Txikimatraz, Txikibotella y Txikimax)
     if (rec && rec.permiteEstilo) {
       if (!state.estiloId) {
         state.estiloId = TXIKI_CONFIG.estilos[0].id;
@@ -388,25 +439,41 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.innerHTML = TXIKI_CONFIG.complementos
       .map((comp) => {
         const qty = state.complementos[comp.id] || 0;
+        const { groupMax, effectiveMax } = getAccessoryMaxInfo(comp);
+        const usedInGroup = comp.grupoId ? getAccessoryGroupUsedCount(comp.grupoId) : qty;
+        const isCompatible = effectiveMax > 0;
+        const canAdd = isCompatible && qty < effectiveMax && usedInGroup < groupMax;
+
+        const quotaLabel = !isCompatible
+          ? ""
+          : comp.maximoIndividualPorRecipiente
+          ? `Máx. ${effectiveMax} ud. (cupo compartido: ${usedInGroup}/${groupMax})`
+          : `Cupo compartido: ${usedInGroup} / ${groupMax} máx.`;
+
         return `
-        <div class="option-card ${qty > 0 ? "is-selected" : ""}">
+        <div class="option-card ${!isCompatible ? "is-disabled" : qty > 0 ? "is-selected" : ""}">
           <div>
             <div class="card-thumb">
               <img src="${comp.imagen}" alt="${comp.nombre}"
                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <span style="display:none;">🪨 <code>${comp.imagen}</code></span>
+              <span style="display:none;">${comp.id.includes("tronco") || comp.id.includes("corteza") ? "🪵" : "🪨"} <code>${comp.imagen}</code></span>
             </div>
             <div class="option-title-row">
               <h3 class="option-title">${comp.nombre}</h3>
               <span class="option-price">+${formatPrice(comp.precio)}</span>
             </div>
+            ${isCompatible ? `<div class="option-meta">${quotaLabel}</div>` : ""}
             <p class="option-desc">${comp.detalle}</p>
           </div>
-          <div class="counter-control">
-            <button type="button" class="counter-btn" data-acc-minus="${comp.id}" ${qty === 0 ? "disabled" : ""}>−</button>
-            <span class="counter-value">${qty}</span>
-            <button type="button" class="counter-btn" data-acc-plus="${comp.id}" ${qty >= comp.maximo ? "disabled" : ""}>+</button>
-          </div>
+          ${
+            !isCompatible
+              ? `<div><span class="incompat-badge">No compatible con este cristal</span></div>`
+              : `<div class="counter-control">
+                  <button type="button" class="counter-btn" data-acc-minus="${comp.id}" ${qty === 0 ? "disabled" : ""} aria-label="Quitar ${comp.nombre}">−</button>
+                  <span class="counter-value">${qty}</span>
+                  <button type="button" class="counter-btn" data-acc-plus="${comp.id}" ${!canAdd ? "disabled" : ""} aria-label="Añadir ${comp.nombre}">+</button>
+                </div>`
+          }
         </div>`;
       })
       .join("");
@@ -415,8 +482,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.accPlus;
         const comp = TXIKI_CONFIG.complementos.find((c) => c.id === id);
-        if ((state.complementos[id] || 0) < comp.maximo) {
-          state.complementos[id] = (state.complementos[id] || 0) + 1;
+        const qty = state.complementos[id] || 0;
+        const { groupMax, effectiveMax } = getAccessoryMaxInfo(comp);
+        const usedInGroup = comp.grupoId ? getAccessoryGroupUsedCount(comp.grupoId) : qty;
+
+        if (qty < effectiveMax && usedInGroup < groupMax) {
+          state.complementos[id] = qty + 1;
           renderAllConfigurator();
         }
       });
@@ -569,7 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
           nombre: c.nombre,
           imagen: c.imagen,
           cantidad: qty,
-          icono: c.id.includes("tronco") ? "🪵" : "🪨"
+          icono: c.id.includes("tronco") || c.id.includes("corteza") ? "🪵" : "🪨"
         });
       }
     });

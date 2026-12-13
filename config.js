@@ -219,63 +219,130 @@ const TXIKI_CONFIG = {
     }
   ],
 
-  // 5. COMPLEMENTOS NATURALES (PASO 3)
+  // 5. GRUPOS Y COMPLEMENTOS NATURALES (PASO 3 · LÍMITES COMPARTIDOS POR RECIPIENTE)
+  gruposComplementos: [
+    {
+      id: "grupo_piedra_peq",
+      nombre: "Piedras pequeñas",
+      maximoPorRecipiente: {
+        txikihuevito: 1,
+        txikihuevo: 1,
+        txikibola: 1,
+        txikimatraz: 1,
+        txikibotella: 1,
+        txikimax: 2
+      }
+    },
+    {
+      id: "grupo_piedra_med",
+      nombre: "Piedras medianas",
+      maximoPorRecipiente: {
+        txikihuevito: 1,
+        txikihuevo: 1,
+        txikibola: 3,
+        txikimatraz: 5,
+        txikibotella: 5,
+        txikimax: 10
+      }
+    },
+    {
+      id: "grupo_piedra_gra",
+      nombre: "Piedras grandes",
+      maximoPorRecipiente: {
+        txikihuevito: 0,
+        txikihuevo: 0,
+        txikibola: 1,
+        txikimatraz: 2,
+        txikibotella: 2,
+        txikimax: 3
+      }
+    },
+    {
+      id: "grupo_madera_corteza",
+      nombre: "Tronco / Corteza",
+      maximoPorRecipiente: {
+        txikihuevito: 1,
+        txikihuevo: 1,
+        txikibola: 3,
+        txikimatraz: 5,
+        txikibotella: 5,
+        txikimax: 10
+      }
+    }
+  ],
+
   complementos: [
     {
       id: "piedra-peq-blanca",
+      grupoId: "grupo_piedra_peq",
       nombre: "Piedras pequeñas · Blancas",
       detalle: "Proporcionadas al recipiente. Ideales para senderos o claros.",
       precio: 2.0,
-      maximo: 6,
       imagen: "img/comp-piedra-peq-blanca.jpg"
     },
     {
       id: "piedra-peq-oscura",
+      grupoId: "grupo_piedra_peq",
       nombre: "Piedras pequeñas · Marrón / Gris",
       detalle: "Proporcionadas al recipiente. Acabado natural de ribera.",
       precio: 2.0,
-      maximo: 6,
       imagen: "img/comp-piedra-peq-oscura.jpg"
     },
     {
       id: "piedra-med-blanca",
+      grupoId: "grupo_piedra_med",
       nombre: "Piedras medianas · Blancas",
       detalle: "Puntos de luz mineral que estructuran el relieve.",
       precio: 3.0,
-      maximo: 4,
       imagen: "img/comp-piedra-med-blanca.jpg"
     },
     {
       id: "piedra-med-oscura",
+      grupoId: "grupo_piedra_med",
       nombre: "Piedras medianas · Marrón / Gris",
       detalle: "Roca natural en tonos tierra y pizarra.",
       precio: 3.0,
-      maximo: 4,
       imagen: "img/comp-piedra-med-oscura.jpg"
     },
     {
       id: "piedra-gra-blanca",
+      grupoId: "grupo_piedra_gra",
       nombre: "Piedras grandes · Blancas",
       detalle: "Piezas protagonistas proporcionadas al tamaño del cristal.",
       precio: 4.0,
-      maximo: 3,
       imagen: "img/comp-piedra-gra-blanca.jpg"
     },
     {
       id: "piedra-gra-oscura",
+      grupoId: "grupo_piedra_gra",
       nombre: "Piedras grandes · Marrón / Gris",
       detalle: "Formaciones rocosas principales para paisajes de montaña.",
       precio: 4.0,
-      maximo: 3,
       imagen: "img/comp-piedra-gra-oscura.jpg"
     },
     {
       id: "tronco-natural",
+      grupoId: "grupo_madera_corteza",
       nombre: "Tronco natural curado",
       detalle: "La forma es variable y cada pieza es única; la seleccionamos artesanalmente para que encaje con tu diseño.",
       precio: 3.0,
-      maximo: 3,
+      maximoIndividualPorRecipiente: {
+        txikihuevito: 1,
+        txikihuevo: 1,
+        txikibola: 1,
+        txikimatraz: 1,
+        txikibotella: 1,
+        txikimax: 1
+      },
       imagen: "img/comp-tronco.jpg"
+    },
+    {
+      id: "corteza-pino",
+      grupoId: "grupo_madera_corteza",
+      nombre: "Corteza pino",
+      detalle: "Forma típica de corteza, cada pieza es única, quedando muy bien integrada en el diseño.",
+      precio: 2.0,
+      imagen: "img/comp-corteza-pino.jpg"
     }
   ],
 
