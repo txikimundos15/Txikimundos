@@ -536,6 +536,7 @@ h2 {
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-sm);
   background: var(--sage-light);
+  border: 1px solid rgba(92, 118, 94, 0.22);
   margin-bottom: 12px;
   overflow: hidden;
   display: flex;
@@ -544,13 +545,14 @@ h2 {
   color: var(--sage-darker);
   font-size: 0.78rem;
   text-align: center;
-  padding: 0px;
+  padding: 8px;
 }
 
 .card-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: calc(var(--radius-sm) - 4px);
 }
 
 .option-title-row {
