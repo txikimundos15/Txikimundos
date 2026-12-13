@@ -45,34 +45,34 @@ const TXIKI_CONFIG = {
       nombre: "Txikihuevito",
       medidas: "Ø 12 cm · Alto 15 cm (aprox.)",
       descripcion: "Formato compacto y delicado, ideal para escritorios o pequeños detalles.",
-      precio: 28,
+      precio: 20,
       permiteEstilo: false,
       imagen: "img/cristal-txikihuevito.jpg"
     },
     {
       id: "txikihuevo",
       nombre: "Txikihuevo",
-      medidas: "Ø 16 cm · Alto 20 cm (aprox.)",
+      medidas: "Ø 15 cm · Alto 19 cm (aprox.)",
       descripcion: "Silueta ovalada equilibrada que permite jugar con alturas y musgos.",
-      precio: 38,
+      precio: 30,
       permiteEstilo: false,
       imagen: "img/cristal-txikihuevo.jpg"
     },
     {
       id: "txikibola",
       nombre: "Txikibola",
-      medidas: "Ø 18 cm · Alto 17 cm (aprox.)",
+      medidas: "Ø 20 cm · Alto 19 cm (aprox.)",
       descripcion: "Esfera luminosa con visión envolvente de 360 grados.",
-      precio: 42,
+      precio: 30,
       permiteEstilo: false,
       imagen: "img/cristal-txikibola.jpg"
     },
     {
       id: "txikimatraz",
       nombre: "Txikimatraz",
-      medidas: "Ø 20 cm · Alto 26 cm (aprox.)",
+      medidas: "Ø 30 cm · Alto 26 cm (aprox.)",
       descripcion: "Inspirado en los matraces botánicos clásicos, con cuello estrecho y gran base.",
-      precio: 54,
+      precio: 35,
       permiteEstilo: true,
       imagen: "img/cristal-txikimatraz.jpg"
     },
@@ -81,7 +81,7 @@ const TXIKI_CONFIG = {
       nombre: "Txikibotella",
       medidas: "Ø 19 cm · Alto 30 cm (aprox.)",
       descripcion: "Verticalidad elegante para composiciones frondosas de porte medio.",
-      precio: 58,
+      precio: 50,
       permiteEstilo: true,
       imagen: "img/cristal-txikibotella.jpg"
     },
@@ -90,7 +90,7 @@ const TXIKI_CONFIG = {
       nombre: "Txikimax",
       medidas: "Ø 26 cm · Alto 34 cm (aprox.)",
       descripcion: "Nuestro formato más amplio para crear auténticos bosques en miniatura.",
-      precio: 79,
+      precio: 90,
       permiteEstilo: true,
       imagen: "img/cristal-txikimax.jpg"
     }
@@ -158,7 +158,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_fitonias",
       nombre: "Fitonia verde",
       detalle: "Nervadura blanca brillante sobre hoja verde intenso.",
-      precio: 4.5,
+      precio: 2.0,
       imagen: "img/planta-fitonia-verde.jpg"
     },
     {
@@ -166,7 +166,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_fitonias",
       nombre: "Fitonia blanca",
       detalle: "Follaje claro muy luminoso que aporta contraste suave.",
-      precio: 4.5,
+      precio: 2.0,
       imagen: "img/planta-fitonia-blanca.jpg"
     },
     {
@@ -174,7 +174,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_fitonias",
       nombre: "Fitonia roja",
       detalle: "Tonos rosados y carmesí que rompen el monocromo verde.",
-      precio: 4.5,
+      precio: 2.0,
       imagen: "img/planta-fitonia-roja.jpg"
     },
     {
@@ -182,7 +182,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_helecho",
       nombre: "Helecho",
       detalle: "Follaje plumoso clásico de sotobosque húmedo.",
-      precio: 5.5,
+      precio: 3.0,
       imagen: "img/planta-helecho.jpg"
     },
     {
@@ -190,7 +190,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_porte_medio",
       nombre: "Esparraguera",
       detalle: "Aspecto vaporoso y ligero, crea sensación de profundidad.",
-      precio: 6.5,
+      precio: 4.0,
       imagen: "img/planta-esparraguera.jpg"
     },
     {
@@ -198,7 +198,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_porte_medio",
       nombre: "Maranta",
       detalle: "Hojas dibujadas que se pliegan ligeramente al caer la tarde.",
-      precio: 7.0,
+      precio: 5.0,
       imagen: "img/planta-maranta.jpg"
     },
     {
@@ -206,7 +206,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_porte_medio",
       nombre: "Calathea",
       detalle: "Patrones botánicos marcados con envés violáceo.",
-      precio: 7.5,
+      precio: 5.0,
       imagen: "img/planta-calathea.jpg"
     },
     {
@@ -214,7 +214,7 @@ const TXIKI_CONFIG = {
       grupoId: "grupo_hiedra",
       nombre: "Hiedra",
       detalle: "Pequeñas hojas lobuladas ideales para dar movimiento natural.",
-      precio: 5.0,
+      precio: 2.0,
       imagen: "img/planta-hiedra.jpg"
     }
   ],
@@ -273,7 +273,7 @@ const TXIKI_CONFIG = {
       id: "tronco-natural",
       nombre: "Tronco natural curado",
       detalle: "La forma es variable y cada pieza es única; la seleccionamos artesanalmente para que encaje con tu diseño.",
-      precio: 5.5,
+      precio: 3.0,
       maximo: 3,
       imagen: "img/comp-tronco.jpg"
     }
