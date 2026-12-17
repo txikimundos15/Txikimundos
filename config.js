@@ -442,12 +442,12 @@ const TXIKI_CONFIG = {
     {
       pregunta: "¿Hacéis envíos o solo entrega en mano?",
       respuesta:
-        "Preparamos embalajes especiales de alta protección para envíos nacionales y también realizamos entregas en mano según zona. Al revisar tu pedido te confirmaremos la opción más segura para el tamaño de cristal elegido."
+        "Por el momento, solo realizamos entregas en mano según la zona."
     },
     {
       pregunta: "¿Cuánto tiempo tarda en prepararse un Txikimundo a medida?",
       respuesta:
-        "Cada terrario se monta de forma artesanal tras recibir tu configuración y necesita unos días de aclimatación para asegurar que las plantas y el musgo estén estables antes de viajar contigo."
+        "Cada terrario se monta de forma artesanal tras recibir tu configuración y necesita unos días de aclimatación para asegurar que las plantas y el musgo estén estables antes de viajar contigo. Estimamos la entrega en una o dos semanas, en función de la complejidad del Txikimundo elegido. Nos pondremos en contacto contigo para confrimar la fecha"
     },
     {
       pregunta: "¿Qué ocurre si aparece algo de moho blanco al principio?",
