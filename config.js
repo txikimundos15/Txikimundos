@@ -27,7 +27,7 @@ const TXIKI_CONFIG = {
       {
         titulo: "Capas en equilibrio",
         texto:
-          "Combinamos grava volcánica de drenaje, carbón activo purificador, sustrato orgánico aireado y musgo vivo para garantizar la salud de cada raíz."
+          "Combinamos carbón activo purificador, sustrato orgánico aireado y musgo vivo para garantizar la salud de cada raíz."
       },
       {
         titulo: "Naturaleza sin prisas",
